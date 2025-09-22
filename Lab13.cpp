@@ -1,0 +1,43 @@
+// COMSC-210 | Lab 13 | Justin Mikesell
+// IDE used: Visual Studio Code 
+
+#include <iostream>
+#include <algorithm>  // for sort(), find()
+#include <numeric>    // for accumulate()
+#include <vector>
+#include <fstream>     
+using namespace std;
+
+const int SIZE = 30;   
+
+int main() {
+    // declarations
+    vector<int> entries(SIZE);   // BART Powell St entries each day for 30 days
+    ifstream fin("data.txt");
+
+    if (!fin) {
+        cout << "Error unable to open data.txt\n";
+        return 1;
+    }
+
+    // read values from file to vector
+    for (int i = 0; i < SIZE; i++) {
+        fin >> entries[i];
+    }
+    fin.close();
+
+    // capacity/emptiness
+    cout << "1.  Size: " << entries.size() << endl;
+    cout << "2.  max_size(): " << entries.max_size() << endl;
+    cout << "3.  Empty? " << (entries.empty() ? "True" : "False") << endl;
+
+    // values (range loop)
+    cout << "4.  Values: ";
+    for (int v : entries) cout << v << " "; cout << endl;
+
+    // element access
+    cout << "5.  Front: " << entries.front() << endl;
+    cout << "6.  Back: " << entries.back() << endl;
+    cout << "7.  5th Element: " << entries.at(4) << endl;
+    cout << "8.  6th Element: " << entries[5] << endl;
+    cout << "9.  Address (data): " << entries.data() << endl;
